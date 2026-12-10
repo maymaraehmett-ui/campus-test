@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /students/{studentUid} {
+      allow read: if request.auth != null
+        && request.auth.uid == studentUid;
+
+      allow create: if request.auth != null
+        && request.auth.uid == studentUid
+        && validStudent(request.resource.data);
+
+      allow update: if request.auth != null
+        && request.auth.uid == studentUid
+        && request.resource.data.email == resource.data.email
+        && validStudent(request.resource.data);
+
+      allow delete: if false;
+    }
+
+    function validStudent(data) {
+      return data.keys().hasAll([
+          'fullName', 'studentId', 'email', 'department', 'academicYear'
+        ])
+        && data.keys().hasOnly([
+          'fullName', 'studentId', 'email', 'department', 'academicYear'
+        ])
+        && data.fullName is string
+        && data.fullName.size() > 0
+        && data.fullName.size() <= 120
+        && data.studentId is string
+        && data.studentId.size() > 0
+        && data.studentId.size() <= 64
+        && data.email is string
+        && data.email == request.auth.token.email
+        && data.department in [
+          'Computer Science',
+          'Business Administration',
+          'Engineering',
+          'Health Sciences',
+          'Arts & Humanities',
+          'Education',
+          'Other'
+        ]
+        && data.academicYear in [
+          'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Postgraduate'
+        ];
+    }
+  }
+}
