@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "1043620209445",
+    "firebase_url": "https://registration-page-6cb95-default-rtdb.firebaseio.com",
+    "project_id": "registration-page-6cb95",
+    "storage_bucket": "registration-page-6cb95.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1043620209445:android:66979f6378a204da61b0cc",
+        "android_client_info": {
+          "package_name": "com.example.ass1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1Zk96wyz_WKF7XDZFTdMrDeWGPiZBSa0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1043620209445:android:02f54959af8c77d661b0cc",
+        "android_client_info": {
+          "package_name": "com.example.campus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1Zk96wyz_WKF7XDZFTdMrDeWGPiZBSa0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
