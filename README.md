@@ -79,3 +79,15 @@ the build itself. Add the Firebase web app configuration through
 included in the client bundle and is not a substitute for secure Firestore
 rules. Add your deployed Vercel domain to Firebase Authentication's authorized
 domains before testing sign-in on the deployed site.
+
+## GitHub and Vercel deployment
+
+The repository includes a GitHub Actions workflow at `.github/workflows/flutter-ci.yml`.
+It installs the stable Flutter SDK, runs `flutter analyze` and `flutter test`, and
+builds the web release on pushes to `main` and on pull requests.
+
+To deploy with Vercel, import this GitHub repository in Vercel and keep the
+project root at the repository root. The included `vercel.json` installs the
+stable Flutter SDK, fetches Dart dependencies, builds the release, and publishes
+`build/web`. After the first deployment, add the assigned Vercel domain to
+Firebase Authentication's authorized domains.
